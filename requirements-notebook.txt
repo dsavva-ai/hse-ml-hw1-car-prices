@@ -1,0 +1,11 @@
+-r requirements.txt
+
+jupyterlab==4.6.6
+ipykernel==7.4.0
+matplotlib==3.10.0
+seaborn==0.13.2
+scipy==1.16.3
+ydata-profiling==4.18.4
+phik==0.12.5
+numba==0.62.1
+setuptools==80.10.2
