@@ -60,7 +60,3 @@ jupyter lab AI_HW1_Regression_with_inference_pro.ipynb
 ```
 
 В исходной ячейке загрузки стоят ссылки курса. Локальные копии лежат в `data/cars_train.csv` и `data/cars_test.csv`. [Отчет по исходному train](profile_train.html).
-
-## Использование AI
-
-С помощью ChatGPT готовила код и оформляла результаты. Конкретные примеры собрала в [AI_usage.md](AI_usage.md).
