@@ -63,6 +63,6 @@ jupyter lab AI_HW1_Regression_with_inference_pro.ipynb
 
 ## Использование AI
 
-С ChatGPT разбирала подбор `alpha` для Ridge через `GridSearchCV` и заполнение пропусков через `SimpleImputer` внутри `Pipeline`. Проверяла, что медианы считаются на обучающей части каждого фолда.
+С ChatGPT разбирала подбор alpha для Ridge через GridSearchCV и заполнение пропусков через SimpleImputer внутри Pipeline. Медианы рассчитывались в ноутбуке на обучающей части каждого фолда.
 
-Для Streamlit брала пример загрузки CSV через `st.file_uploader`. С ChatGPT также редактировала оформление.
+Для Streamlit брала пример загрузки CSV через st.file_uploader. ChatGPT также помог с визуальным оформлением работы.
