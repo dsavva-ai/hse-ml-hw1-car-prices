@@ -126,7 +126,7 @@ def single_prediction():
         except ValueError as error:
             st.error(str(error))
         else:
-            st.metric("Прогноз цены, ₹", spaced(price))
+            st.metric("Прогноз цены в рупиях", spaced(price))
             if year < data.year.min() or year > data.year.max():
                 st.caption("Этот год выпуска выходит за пределы обучающей выборки.")
             if price <= 0:
@@ -164,7 +164,7 @@ def explore():
     sample = data if option == "Все" else data[data.fuel == option]
     left, middle, right = st.columns(3)
     left.metric("Объявлений", spaced(len(sample)))
-    middle.metric("Медианная цена, ₹", spaced(sample.selling_price.median()))
+    middle.metric("Медианная цена в рупиях", spaced(sample.selling_price.median()))
     right.metric("Медианный пробег, км", spaced(sample.km_driven.median()))
 
     st.subheader("Распределение цен")
@@ -172,11 +172,11 @@ def explore():
     counts, edges = np.histogram(sample.selling_price, bins=bins)
     hist = pd.DataFrame({"start": edges[:-1], "end": edges[1:], "count": counts})
     bars = alt.Chart(hist).mark_rect(color=BLUE).encode(
-        x=alt.X("start:Q", title="Цена, ₹ · логарифмическая шкала", scale=alt.Scale(type="log"),
+        x=alt.X("start:Q", title="Цена в рупиях (логарифмическая шкала)", scale=alt.Scale(type="log"),
                 axis=alt.Axis(format="~s")),
         x2="end:Q", y=alt.Y("count:Q", title="Объявлений"), y2=alt.Y2(datum=0),
-        tooltip=[alt.Tooltip("start:Q", title="От, ₹", format=",.0f"),
-                 alt.Tooltip("end:Q", title="До, ₹", format=",.0f"),
+        tooltip=[alt.Tooltip("start:Q", title="Нижняя граница в рупиях", format=",.0f"),
+                 alt.Tooltip("end:Q", title="Верхняя граница в рупиях", format=",.0f"),
                  alt.Tooltip("count:Q", title="Объявлений")])
     st.altair_chart(bars.properties(height=260), width="stretch")
 
@@ -186,12 +186,12 @@ def explore():
                                                     q75=by_year.quantile(.75)).reset_index()
     base = alt.Chart(yearly).encode(x=alt.X("year:Q", title="Год выпуска",
                                             scale=alt.Scale(zero=False), axis=alt.Axis(format="d")))
-    band = base.mark_area(color=BLUE, opacity=.18).encode(y=alt.Y("q25:Q", title="Цена, ₹"),
+    band = base.mark_area(color=BLUE, opacity=.18).encode(y=alt.Y("q25:Q", title="Цена в рупиях"),
                                                           y2="q75:Q")
     line = base.mark_line(color=BLUE, point=True).encode(
-        y=alt.Y("median:Q", title="Цена, ₹", axis=alt.Axis(format="~s")),
+        y=alt.Y("median:Q", title="Цена в рупиях", axis=alt.Axis(format="~s")),
         tooltip=[alt.Tooltip("year:Q", title="Год", format="d"),
-                 alt.Tooltip("median:Q", title="Медиана, ₹", format=",.0f"),
+                 alt.Tooltip("median:Q", title="Медиана в рупиях", format=",.0f"),
                  alt.Tooltip("size:Q", title="Объявлений")])
     st.altair_chart((band + line).properties(height=260), width="stretch")
     st.caption("Линия показывает медианную цену, полоса охватывает центральные 50% цен. "
@@ -226,7 +226,7 @@ features = data.columns.drop("selling_price")
 model = load_model()
 
 st.title("Цена подержанного автомобиля")
-st.caption(f"Объявления из Индии. Цены в рупиях (₹). Годы выпуска с {data.year.min()} по {data.year.max()}.")
+st.caption(f"Объявления из Индии. Цены в рупиях. Годы выпуска с {data.year.min()} по {data.year.max()}.")
 single, batch, eda, weights_tab = st.tabs(["Одна машина", "Прогноз по CSV", "Данные", "Веса модели"])
 with single:
     single_prediction()
